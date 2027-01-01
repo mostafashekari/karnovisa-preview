@@ -1,5 +1,13 @@
 'use strict';
 (() => {
+  const accessBar = document.querySelector('.kv-live-actions');
+  if (accessBar) {
+    const offsetHeader = () => document.documentElement.style.setProperty('--kv-live-offset', Math.max(0, Math.ceil(accessBar.getBoundingClientRect().bottom)) + 'px');
+    offsetHeader();
+    new ResizeObserver(offsetHeader).observe(accessBar);
+    window.addEventListener('scroll', offsetHeader, {passive:true});
+    window.addEventListener('resize', offsetHeader, {passive:true});
+  }
   const drawer = document.querySelector('.mobile-drawer');
   const homeToggles = Array.from(document.querySelectorAll('.mobile-menu-button,button[aria-controls="mobile-main-menu"]'));
   let opener = null;
